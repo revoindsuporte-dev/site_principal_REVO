@@ -1,0 +1,42 @@
+REVO Cerâmica - Site (pacote de deploy)
+=======================================
+
+Conteúdo
+  index.html  -> o site completo (um único arquivo, com imagens e estilos embutidos)
+  robots.txt  -> permite a indexação pelo Google
+
+O site é estático: não precisa de banco de dados, PHP, Node ou configuração de servidor.
+A navegação usa links com # (ex.: revo.ind.br/#catalogo), então funciona em qualquer hospedagem.
+
+Como publicar (escolha uma opção)
+
+1) Hospedagem comum / cPanel (a mais simples para revo.ind.br)
+   - Acesse o Gerenciador de Arquivos (ou FTP) da hospedagem.
+   - Entre na pasta public_html (ou www).
+   - Envie index.html e robots.txt para essa pasta (ou envie o .zip e extraia lá).
+   - Abra revo.ind.br para conferir.
+
+2) Netlify (grátis)
+   - Acesse app.netlify.com/drop
+   - Arraste a PASTA com index.html e robots.txt (ou o conteúdo extraído do .zip).
+   - Em "Domain management", adicione revo.ind.br e siga as instruções de DNS.
+
+3) Vercel (grátis)
+   - Instale a CLI (npm i -g vercel), entre na pasta extraída e rode: vercel --prod
+   - Depois adicione o domínio em Settings > Domains.
+
+4) GitHub Pages (grátis)
+   - Crie um repositório, envie index.html e robots.txt.
+   - Em Settings > Pages, escolha a branch main e a pasta / (root).
+
+5) Cloudflare Pages (grátis)
+   - Em Workers & Pages > Create > Pages > Upload assets, envie a pasta.
+
+Depois de publicar
+  - Contato: telefone/WhatsApp (41) 99853-6600 e e-mail contato@revo.ind.br já estão no site.
+  - Ative HTTPS (a maioria das hospedagens faz isso com um clique).
+  - Para atualizar o site, basta substituir o index.html.
+
+Pendências no conteúdo (aparecem com "A preencher" no site)
+  - Página Sobre: missão, visão e valores; fotos da fábrica e da equipe.
+  - Cidade no endereço do mapa (hoje: Rua Ademar de Barros, 235).
