@@ -1,12 +1,25 @@
 # Site REVO Cerâmica
 
-Site estático publicado pelo GitHub Pages.
+O `index.html` é a página principal e inclui os estilos e imagens do site.
 
-## Arquivos
+## Deploy automático na Hostinger
 
-- `index.html` — página principal do site.
-- `.github/workflows/deploy.yml` — publica o conteúdo da raiz no GitHub Pages quando há push para `main`.
+O workflow `.github/workflows/deploy-hostinger.yml` envia somente `index.html` para `public_html` via SFTP quando esse arquivo é atualizado na branch `main`. Ele também pode ser executado manualmente em **GitHub → Actions → Deploy to Hostinger → Run workflow**.
 
-## Publicação
+Configure estes segredos em **Settings → Secrets and variables → Actions → New repository secret**:
 
-Envie as alterações para a branch `main`. No GitHub, a fonte de publicação deve estar configurada como **GitHub Actions** em **Settings > Pages**.
+| Segredo | Valor |
+| --- | --- |
+| `HOSTINGER_SSH_HOST` | IP do FTP exibido nos detalhes SSH/FTP da Hostinger |
+| `HOSTINGER_SSH_USER` | Usuário FTP/SSH |
+| `HOSTINGER_SSH_PRIVATE_KEY` | Chave privada SSH de deploy |
+| `HOSTINGER_SSH_FINGERPRINT` | Fingerprint ED25519 do host exibido em SSH Access (`SHA256:...`) |
+| `HOSTINGER_PUBLIC_HTML` | Caminho remoto completo de `public_html` para o domínio `revo.ind.br` |
+
+Na Hostinger, habilite o acesso SSH e adicione a chave pública correspondente em **SSH Access → SSH keys**. Use uma chave dedicada a este deploy. O workflow usa SFTP na porta `65002` e verifica o fingerprint do servidor. O caminho de `public_html` pode ser copiado dos detalhes FTP da Hostinger.
+
+Depois de adicionar os segredos, faça push de uma alteração em `index.html` para `main` ou execute o workflow manualmente. Ele substitui apenas `public_html/index.html`; os arquivos do WordPress permanecem no servidor. Se necessário, limpe o cache da Hostinger após a primeira publicação.
+
+## GitHub Pages
+
+O workflow `.github/workflows/deploy.yml` continua publicando o site no GitHub Pages. Configure a fonte em **Settings → Pages → GitHub Actions**.
